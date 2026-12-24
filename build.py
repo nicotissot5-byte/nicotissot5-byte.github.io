@@ -242,12 +242,14 @@ def page(L):
 <title>{e(t("title"))}</title>
 <meta name="description" content="{e(t("metadesc"))}">
 <meta name="theme-color" content="#c8102e">
-<link rel="alternate" hreflang="fr" href="{pre}./">
-<link rel="alternate" hreflang="en" href="{pre}en/">
+<link rel="alternate" hreflang="fr" href="https://nicotissot5-byte.github.io/">
+<link rel="alternate" hreflang="en" href="https://nicotissot5-byte.github.io/en/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{e(t("title"))}">
 <meta property="og:description" content="{e(t("metadesc"))}">
-<meta property="og:image" content="{pre}assets/img/portrait-640.webp">
+<meta property="og:image" content="https://nicotissot5-byte.github.io/assets/img/portrait-640.webp">
+<meta property="og:url" content="https://nicotissot5-byte.github.io/{"" if i == 0 else "en/"}">
+<link rel="canonical" href="https://nicotissot5-byte.github.io/{"" if i == 0 else "en/"}">
 <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{pre}assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}assets/site.css">
