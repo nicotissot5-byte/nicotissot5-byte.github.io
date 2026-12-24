@@ -1,0 +1,11 @@
+﻿_source/
+.playwright-cli/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/mocks/
+seed.txt
+.impeccable/*.css
+.impeccable/brief-body.md
+.impeccable/decision-payload.json
+PRODUCT.md
+.impeccable/
