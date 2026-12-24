@@ -1,2 +1,0 @@
-/* Boutons Google Sites sans effet hors de Google : masqués. */
-[aria-label="Ouvrir la barre de recherche"], [aria-label="Actions sur le site"], [aria-label="Copier le lien du titre"] { display: none !important; }
