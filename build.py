@@ -29,10 +29,10 @@ def page(titre,desc,corps,pre,accueil):
 
 # Pistes autour du portrait : (x, y) des bords de la puce, coude à 45°, via au bout
 def puce():
-    L,T,Rr,B=130,110,510,590; p=[];v=[];br=[];n=0
+    L,T,Rr,B=130,110,510,590; p=[];v=[];br=[];fl=[];n=0
     def piste(d,x,y):
         nonlocal n
-        p.append(f'<path class="p" pathLength="1" style="--i:{n}" d="{d}"/>');v.append(f'<circle class="v" style="--i:{n}" cx="{x}" cy="{y}" r="6"/>');n+=1
+        p.append(f'<path class="p" pathLength="1" style="--i:{n}" d="{d}"/>');fl.append(f'<path class="f" pathLength="1" style="--k:{n*5%7}" d="{d}"/>') if n%4 in(0,3) else None;v.append(f'<circle class="v" style="--i:{n}" cx="{x}" cy="{y}" r="6"/>');n+=1
     for k in range(8):
         y=T+44+k*56; s=-1 if k<4 else 1; e=[34,24,14,4,4,14,24,34][k]; lon=[70,96,62,104,84,58,100,72][k]
         for cote in(-1,1):
@@ -45,10 +45,10 @@ def puce():
             y0=T if cote<0 else B; br.append(f'<rect class="b" x="{x-5}" y="{y0-14 if cote<0 else y0}" width="10" height="14" rx="2"/>')
             a=y0+cote*14; c=a+cote*14; d=c+cote*e; f=max(lon,28+e+8); f=y0+cote*f
             piste(f'M{x} {a}V{c}L{x+s*e} {d}V{f}',x+s*e,f+cote*6)
-    return '<svg viewBox="0 0 640 700" aria-hidden="true">'+''.join(p+v+br)+f'<rect x="{L}" y="{T}" width="{Rr-L}" height="{B-T}" rx="12" fill="#e4edfb"/></svg>'
+    return '<svg viewBox="0 0 640 700" aria-hidden="true">'+''.join(p+fl+v+br)+f'<rect x="{L}" y="{T}" width="{Rr-L}" height="{B-T}" rx="12" fill="#e4edfb"/></svg>'
 
 def projet(img,w,h,alt,titre,url,txt,avec):
-    return f'''<article class="projet"><div class="planche"><img src="assets/img/{img}-640.webp" srcset="assets/img/{img}-640.webp {min(w-1,640)}w, assets/img/{img}-1200.webp {w}w" sizes="(max-width:600px) 90vw, 520px" width="{w}" height="{h}" alt="{alt}" loading="lazy"></div>
+    return f'''<article class="projet"><div class="planche" style="view-transition-name:p-{url.strip('/')}"><img src="assets/img/{img}-640.webp" srcset="assets/img/{img}-640.webp {min(w-1,640)}w, assets/img/{img}-1200.webp {w}w" sizes="(max-width:600px) 90vw, 520px" width="{w}" height="{h}" alt="{alt}" loading="lazy"></div>
 <h3><a href="{url}">{titre}</a></h3><p>{txt}</p><p class="avec">{avec}</p></article>'''
 PU='projets/projets-universitaires/';PP='projets/projets-professionnels/'
 pro=projet('amerigo',744,618,'Instrument AMERIGO, boîtier gris et bleu','AMERIGO, chez Cordouan Technologies','amerigo/','Un instrument qui mesure la taille et la stabilité de particules. Je simplifie son électronique pour le rendre plus fiable et plus simple à fabriquer.','Alternance : architecture, schéma, routage, tests')+projet('velo-pearl-bike',1200,786,'Prototype de vélo pliant sans chaîne','Vélo sans chaîne, chez Pearl Bike','velo-sans-chaine/','Des capteurs mesurent l’effort du cycliste et un moteur électrique entraîne la roue. J’ai conçu des schémas et des cartes, et programmé la recharge, les phares et les capteurs.','Stage : PCB, capteurs, Arduino, C++')
@@ -64,7 +64,7 @@ home=f'''<section class="accueil"><div class="cadre"><div><h1>Nicolas Tissot</h1
 <section class="bloc cadre" id="projets"><h2>Projets</h2><p class="intro">Des cartes et des prototypes conçus en entreprise, en BUT GEII et sur mon temps libre.</p>
 <h3 class="groupe">En entreprise</h3><div class="grille">{pro}</div>
 <h3 class="groupe">En BUT GEII</h3><div class="grille">{uni}</div>
-<h3 class="groupe">Projet personnel</h3><article class="projet large"><div class="planche"><img src="assets/img/ripair-logo-640.webp" width="511" height="154" alt="Logo RIPAIR, réparation électronique" loading="lazy"></div><div><h3><a href="ripair/">RIPAIR</a></h3><p>Depuis l’été 2025, je répare des consoles, des manettes, des téléphones et des ordinateurs avec un ami du BUT GEII. Notre spécialité est devenue la manette PS5.</p><p class="avec">Diagnostic, microsoudure, joysticks TMR</p></div></article></section>
+<h3 class="groupe">Projet personnel</h3><article class="projet large"><div class="planche" style="view-transition-name:p-ripair"><img src="assets/img/ripair-logo-640.webp" width="511" height="154" alt="Logo RIPAIR, réparation électronique" loading="lazy"></div><div><h3><a href="ripair/">RIPAIR</a></h3><p>Depuis l’été 2025, je répare des consoles, des manettes, des téléphones et des ordinateurs avec un ami du BUT GEII. Notre spécialité est devenue la manette PS5.</p><p class="avec">Diagnostic, microsoudure, joysticks TMR</p></div></article></section>
 <section class="bloc cadre" id="competences"><h2>Compétences</h2><p class="intro">Chaque compétence renvoie aux projets où je l’ai utilisée.</p><dl class="lignes">
 <div><dt>Conception de cartes</dt><dd><strong>KiCad, LTspice : schéma, routage, fichiers de fabrication</strong>{vers('AMERIGO','Vélo sans chaîne','Robot mini-sumo','Jeu de rapidité')}</dd></div>
 <div><dt>Programmation embarquée</dt><dd><strong>C/C++ sur Arduino : entrées et sorties, PWM, interruptions</strong>{vers('Vélo sans chaîne','Robot mini-sumo','Kart à hélice')}</dd></div>
@@ -83,7 +83,7 @@ docs=[('Rapport de projet','https://drive.google.com/file/d/1PVgq3Ck3dKUJlRzSJuV
 sumo=f'''<div class="cadre"><a class="retour" href="../index.html#projets">Tous les projets</a><div class="ouverture"><div><h1>Robot mini-sumo</h1>
 <p class="role">Un robot autonome qui repère son adversaire et le pousse hors de l’arène.</p><p class="avec">BUT GEII, équipe de 6, 84 heures. KiCad, Arduino Uno, PCB FR4.</p>
 <div class="actions"><a class="bouton plein" href="{docs[0][1]}">Lire le rapport {EXT}</a><a class="bouton" href="#documents">Tous les documents</a></div></div>
-<div class="planche"><img src="../assets/img/robot-sumo-1200.webp" width="1200" height="676" alt="Modèle 3D du robot : châssis en bois, carte verte et deux grandes roues" fetchpriority="high"></div></div></div>
+<div class="planche" style="view-transition-name:p-robot-mini-sumo"><img src="../assets/img/robot-sumo-1200.webp" width="1200" height="676" alt="Modèle 3D du robot : châssis en bois, carte verte et deux grandes roues" fetchpriority="high"></div></div></div>
 <section class="bloc cadre"><div class="deux"><div><h2>Le défi</h2><p>Deux robots s’affrontent sur une arène ronde. Le premier poussé dehors a perdu.</p><p>Le robot attend un signal infrarouge pour démarrer. Ensuite, il est seul : il lit ses capteurs, cherche l’autre robot, corrige sa trajectoire et pilote ses moteurs.</p></div>
 <img src="../assets/img/sumo-arene.webp" width="677" height="380" alt="Les robots sur l’arène noire du tournoi" loading="lazy"></div></section>
 <section class="bloc cadre"><h2>Comment il marche</h2><ol class="synoptique">
@@ -117,7 +117,7 @@ def fiche(slug,titre,role,infos,img,w,h,alt,defi,fig,part_titre,part,suivant,chi
     if docs:act=f'<a class="bouton plein" href="{docs[0][1]}">Lire le rapport {EXT}</a>'+('<a class="bouton" href="#documents">Tous les documents</a>' if len(docs)>1 else '')
     c=f'''<div class="cadre"><a class="retour" href="../index.html#projets">Tous les projets</a><div class="ouverture"><div><h1>{titre}</h1>
 <p class="role">{role}</p><p class="avec">{infos}</p><div class="actions">{act}</div></div>
-<div class="planche"><img src="../assets/img/{img}-1200.webp" width="{w}" height="{h}" alt="{alt}" fetchpriority="high"></div></div></div>
+<div class="planche" style="view-transition-name:p-{slug}"><img src="../assets/img/{img}-1200.webp" width="{w}" height="{h}" alt="{alt}" fetchpriority="high"></div></div></div>
 <section class="bloc cadre"><div class="deux">{defi}{fig}</div></section>{blocs}
 <section class="bloc cadre"><h2 style="margin-bottom:1.8rem">{part_titre}</h2><ul class="part">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in part)}</ul></section>{extra}'''
     if chiffres:c+=f'''<section class="bloc cadre"><div class="deux"><div><h2>Le cahier des charges</h2><p class="intro">{ch_intro}</p></div><table class="chiffres"><tbody>{''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in chiffres)}</tbody></table></div></section>'''
